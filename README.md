@@ -27,9 +27,9 @@ the caller omits the format.
 
 1. Export inventory shortages as CSV. Check the rows against the existing report.
 2. Export shipping totals as JSON. Check the totals against the existing report.
-3. Register both exporters in the command. Verify both formats and the default through the command itself.
+3. Connect both exporters to the command. Run it for each report, parse the resulting CSV and JSON, and compare the contents with the source reports. Omit the format and verify the previous default still works.
 
-The two exporters can be built independently. Checking the integrated command requires both.
+The exporters can be built independently. Both could pass their checks while the command silently ignores the requested format. Task 3 needs both exporters and stays open until the files a caller receives pass those checks.
 
 The [skill](SKILL.md) stops at the task list. To implement it, you can pass the result to [implement-tasks](https://github.com/Dankosik/implement-tasks). The [Codex configuration](agents/openai.yaml) keeps invocation explicit.
 
